@@ -32,12 +32,8 @@ h1 a,.act a{white-space:nowrap}
 h1 a{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;font-size:16px}
 h1 svg{width:26px;height:26px}
 .act{display:flex;gap:8px}
-.act a,.act button{display:flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--edge);background:var(--glass);transition:background .2s}
-.act button{padding:0}
-.act a:hover,.act button:hover{background:#ffffff3a}
-.act svg{width:18px;height:18px}
-.act button[aria-pressed=false] .wave{display:none}
-.act button[aria-pressed=true] .cut{display:none}
+.act a{display:flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--edge);background:var(--glass);transition:background .2s}
+.act a:hover{background:#ffffff3a}
 #menu{position:relative;z-index:3;padding:0 clamp(18px,2.4vw,32px)}
 #menu h2{font-size:13px;color:var(--soft);margin:12px 0 2px}
 #menu li a{display:grid;grid-template-columns:16px 1fr auto;align-items:center;gap:10px;height:28px;color:var(--soft);transition:color .2s}
@@ -148,7 +144,7 @@ article .me p:not(.kind){margin:0;color:var(--soft);font-size:14px}
 <canvas id="sky" aria-hidden="true"></canvas>
 <header>
  <h1><a href="#home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="7.5" transform="rotate(-35 16 16)"/></svg>Muhammad Awais</a></h1>
- <div class="act"><button id="sound" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="cut" d="m16 9.500 5 5m0-5-5 5"/></svg></button><a href="#hello" id="hi">Say hello</a></div>
+ <div class="act"><a href="#hello" id="hi">Say hello</a></div>
 </header>
 <nav id="menu" aria-label="Main">
  <ul><li><a href="#home"><span>Muhammad Awais</span></a></li></ul>

@@ -22,7 +22,7 @@ function pick(i, quiet) {
   pages.forEach((p, k) => p.classList.toggle('on', k === i));
   SKY[i].forEach((c, k) => root.style.setProperty('--' + 'abc'[k], c));
   if (menu.scrollWidth > menu.clientWidth) { const a = links[i].getBoundingClientRect(); menu.scrollTo({ left: menu.scrollLeft + a.left + a.width / 2 - innerWidth / 2, behavior: quiet || calm.matches ? 'auto' : 'smooth' }); }
-  if (!quiet) { $('#hint').classList.add('off'); try { history.replaceState(null, '', '#' + ids[i]); } catch {} chime(i); }
+  if (!quiet) { $('#hint').classList.add('off'); try { history.replaceState(null, '', '#' + ids[i]); } catch {} }
   onPick(from, i);
 }
 
@@ -62,14 +62,6 @@ $('#note').addEventListener('submit', e => {
   $('#sent').textContent = 'Your email app should be open now. If not, write to mawais9171@gmail.com.'; fit();
 });
 
-// --- Sound: one soft note per entry, off until asked for -----------------
-let audio = null, loud = false;
-$('#sound').addEventListener('click', e => { loud = !loud; e.currentTarget.setAttribute('aria-pressed', loud); if (loud) { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); chime(now); } });
-function chime(i) {
-  if (!loud || !audio) return;
-  const t = audio.currentTime, hz = 220 * 2 ** ([0, 3, 5, 7, 10][i % 5] / 12 + Math.floor(i / 5));
-  for (const [m, v] of [[1, .07], [2.01, .025]]) { const o = audio.createOscillator(), g = audio.createGain(); o.type = 'sine'; o.frequency.value = hz * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + .9); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .95); }
-}
 pick(Math.max(0, ids.indexOf(location.hash.slice(1))), true);
 
 // --- The picture ---------------------------------------------------------
